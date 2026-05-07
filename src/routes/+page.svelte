@@ -11,7 +11,7 @@
 	<!-- 001 / START -->
 	<div class="card space-y-4">
 		<p class="kicker">001 / START</p>
-		<h2 class="display">PASTE.<br />ANSWER.<br />SCORE.</h2>
+		<h2 class="display">PASTE.<br /><span style="color: var(--muted);">ANSWER.</span><br />SCORE.</h2>
 		<p class="lede">A no-frills MCQ engine. Load your own JSON or browse the library below.</p>
 		<div class="flex flex-col sm:flex-row gap-3 pt-2">
 			<a href="/load" class="btn-primary">LOAD MCQ →</a>
