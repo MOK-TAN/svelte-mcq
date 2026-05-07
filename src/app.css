@@ -1,0 +1,150 @@
+@import 'tailwindcss';
+@plugin '@tailwindcss/forms';
+
+/* ============================================
+   RAWBLOCK DESIGN TOKENS
+   ============================================ */
+@theme {
+  --font-display: 'Archivo Black', system-ui, sans-serif;
+  --font-sans: 'Work Sans', system-ui, sans-serif;
+  --font-mono: 'Space Mono', ui-monospace, monospace;
+}
+
+@layer base {
+  :root {
+    --bg: #ffffff;
+    --bg-alt: #f5f5f5;
+    --text: #0a0a0a;
+    --muted: #666666;
+    --border: #0a0a0a;
+    --accent: #ff3b30;
+    --success: #00a86b;
+    --warn: #f59e0b;
+  }
+
+  [data-theme='dark'] {
+    --bg: #0a0a0a;
+    --bg-alt: #141414;
+    --text: #f5f5f5;
+    --muted: #999999;
+    --border: #f5f5f5;
+  }
+
+  html {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-sans);
+  }
+
+  body {
+    min-height: 100dvh;
+  }
+
+  ::selection {
+    background: var(--text);
+    color: var(--bg);
+  }
+
+  input,
+  textarea,
+  select {
+    background: var(--bg-alt);
+    color: var(--text);
+    border-color: var(--text);
+  }
+}
+
+/* ============================================
+   REUSABLE RAWBLOCK CLASSES
+   ============================================ */
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center px-6 py-3 font-bold uppercase tracking-wider border-2 transition-colors cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed;
+    background: var(--text);
+    color: var(--bg);
+    border-color: var(--text);
+  }
+  .btn-primary:hover:not(:disabled) {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center px-6 py-3 font-bold uppercase tracking-wider border-2 transition-colors cursor-pointer;
+    background: transparent;
+    color: var(--text);
+    border-color: var(--text);
+  }
+  .btn-secondary:hover {
+    background: var(--text);
+    color: var(--bg);
+  }
+
+  .btn-danger {
+    @apply inline-flex items-center justify-center px-4 py-2 font-bold uppercase tracking-wider border-2 transition-colors cursor-pointer text-sm;
+    background: transparent;
+    color: var(--accent);
+    border-color: var(--accent);
+  }
+  .btn-danger:hover {
+    background: var(--accent);
+    color: #fff;
+  }
+
+  .card {
+    @apply p-6 md:p-8 border-2;
+    background: var(--bg);
+    border-color: var(--text);
+  }
+
+  .kicker {
+    font-family: var(--font-mono);
+    @apply text-xs uppercase tracking-widest;
+    color: var(--muted);
+  }
+
+  .display {
+    font-family: var(--font-display);
+    @apply text-5xl md:text-7xl uppercase leading-none;
+  }
+
+  .display-sm {
+    font-family: var(--font-display);
+    @apply text-3xl md:text-5xl uppercase leading-none;
+  }
+
+  .lede {
+    @apply text-base md:text-lg;
+    color: var(--muted);
+  }
+
+  .input-field {
+    @apply w-full px-4 py-3 border-2 font-mono;
+    background: var(--bg-alt);
+    color: var(--text);
+    border-color: var(--text);
+  }
+  .input-field:focus {
+    outline: none;
+    border-color: var(--accent);
+  }
+
+  .badge {
+    font-family: var(--font-mono);
+    @apply inline-block px-2 py-1 text-xs uppercase tracking-wider border;
+    border-color: var(--text);
+  }
+  .badge-pending {
+    color: var(--warn);
+    border-color: var(--warn);
+  }
+  .badge-approved {
+    color: var(--success);
+    border-color: var(--success);
+  }
+  .badge-rejected {
+    color: var(--accent);
+    border-color: var(--accent);
+  }
+}
